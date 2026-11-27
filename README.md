@@ -238,9 +238,13 @@ val pluggedIn = snapshot.plugged != PluggedState.NONE || isHolding || isDebounci
   - **If the user physically unplugged during the hold**: With charging enabled, Android confirms no current is flowing (`plugged == NONE`). After the 3.5s grace period, the session cleanly resets for the next time the phone is plugged in.
 - **Across Reboots & Service Restarts**: If the service restarts while holding at 89%, it inspects `/sys/class/power_supply/battery/input_suspend`. Seeing it already suspended, it seamlessly recovers the holding state without glitching.
 
-## Privacy and permissions
+## Privacy, security & permissions
 
 PowerGyan has no internet permission, no ads, no analytics and no accounts. Battery history and settings stay on the phone. It uses notification, boot, foreground-service and full-screen-alarm permissions for monitoring and alarms, and optional root only to switch charging. It doesn't request location, contacts, camera, microphone or accessibility access.
+
+- Read the full [Privacy Policy](PRIVACY.md)
+- Read the [Security Policy](SECURITY.md) & root input-validation model
+- View full release history in [CHANGELOG.md](CHANGELOG.md)
 
 ## App info & repository structure
 
@@ -249,29 +253,34 @@ Version: `1.0.7` (Version Code: 7)
 Minimum Android version: Android 10 (API 29)  
 Target Android version: Android 16 (API 36)
 
-This public repository hosts PowerGyan's **documentation, store assets, architecture diagrams, issue tracker, and signed release builds**. The proprietary application source code is maintained separately in a private repository.
+This public repository hosts PowerGyan's **documentation, store assets, architecture diagrams, security/privacy policies, issue tracker, and signed APK releases**. The proprietary application source code is maintained separately in a private repository.
 
 ```text
 powergyan/
+├── .github/ISSUE_TEMPLATE/               # Bug report & feature request forms
 ├── docs/
 │   ├── images/                           # Play Console icon & feature graphic
 │   └── screenshots/                      # Store listing screenshots (01–06)
 ├── fastlane/metadata/android/en-US/      # Play Store metadata (title, short description, icon)
-├── LICENSE
-└── README.md
+├── CHANGELOG.md                          # Full release history (v1.0.0 – v1.0.7)
+├── LICENSE                               # End-User Binary & Documentation License
+├── PRIVACY.md                            # Offline-first Privacy Policy
+├── README.md                             # Overview, diagrams, deep dive & compatibility
+└── SECURITY.md                           # Vulnerability disclosure & root safety guarantees
 ```
 
-## Release
+## Releases
 
-The `v1.0.7` release contains the signed release APK:
+Download the latest signed APK (or browse all versions `v1.0.0` – `v1.0.7`):
 
-[Download PowerGyan v1.0.7](https://github.com/ritikthakur22/powergyan/releases/tag/v1.0.7)
+- [Download PowerGyan v1.0.7 (Latest)](https://github.com/ritikthakur22/powergyan/releases/tag/v1.0.7)
+- [All Releases](https://github.com/ritikthakur22/powergyan/releases)
 
 ## License
 
-**Source-Available Proprietary License — Personal Inspection Only / No Unauthorized Reuse or Commercial Use**
+**Proprietary End-User Binary & Documentation License — All Rights Reserved**
 
-This software is strictly proprietary. By accessing this repository, you are granted permission to download and inspect the available source files for personal, educational, or auditing purposes. You may **NOT** modify, reuse, distribute, decompile, or commercially exploit any part of this software, its source code, or its compiled binaries. Please read the `LICENSE` file for the full legal terms.
+You are free to download, install, and use official compiled `.apk` releases on your personal Android devices. You may **NOT** decompile, modify, redistribute, repackage, or commercially exploit any binary or brand asset. See [LICENSE](LICENSE) for full terms.
 
 ## Support
 

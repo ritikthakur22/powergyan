@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest a new feature or improvement for PowerGyan
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Description
+      description: Describe what you would like PowerGyan to do and why it helps.
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - Non-root (Telemetry / Alarms / Widget / UI)
+        - Root (Smart Charge / Kernel Control)
