@@ -4,33 +4,21 @@
 
 | Version | Supported | Notes |
 | :--- | :--- | :--- |
-| `1.0.7` | Yes | Current production release (Pixel/120Hz thermal & non-root fixes) |
-| `1.0.6` | Security fixes only | Xiaomi/HyperOS hold-state & debounce fix |
-| `< 1.0.6` | No | Please upgrade to `v1.0.7` |
-
----
+| `1.0.8` | Yes | Current production release (persistent root shell & audit fixes) |
+| `1.0.7` | Security fixes only | Pixel/120Hz thermal & non-root fixes |
+| `< 1.0.7` | No | Please upgrade to `v1.0.8` |
 
 ## Security Architecture
 
-PowerGyan is designed with strict least-privilege boundaries:
+PowerGyan keeps privileges minimal:
 
-1. **Zero Network Access**: `AndroidManifest.xml` declares **no `INTERNET` permission** and no `ACCESS_NETWORK_STATE`. It is impossible for the app to exfiltrate telemetry, battery history, or device identifiers.
-2. **Strict Root Command Validation**: When optional root access (Magisk / KernelSU / APatch) is granted for Smart Charge:
-   - Control file paths must strictly match `/(sys|proc)/[A-Za-z0-9_./,:-]+`.
-   - Values written to kernel nodes must strictly match `[A-Za-z0-9_.-]+( [A-Za-z0-9_.-]+)?`.
-   - Arbitrary shell commands, pipes, or user-injected strings are rejected before reaching `su`.
-   - On non-rooted devices, PowerGyan checks for `su` binary presence and caches negative results so no background root-spawning occurs.
-3. **Fail-Safe Charging Recovery**: Stopping Smart Charge, unplugging, disabling the service, or rebooting the device always restores default kernel charging behavior (`/sys/` and `/proc/` nodes reset automatically on reboot).
-4. **Local-Only Storage**: All 24-hour battery history (SQLite) and preferences (DataStore) stay inside private app storage unless explicitly exported by the user.
-
----
+1. `AndroidManifest.xml` declares no `INTERNET` permission and no `ACCESS_NETWORK_STATE`, so the app cannot send battery history or device identifiers over the network.
+2. When optional root access (Magisk, KernelSU, or APatch) is granted for Smart Charge, control file paths must match `/(sys|proc)/[A-Za-z0-9_./,:-]+` and written values must match `[A-Za-z0-9_.-]+( [A-Za-z0-9_.-]+)?`. Arbitrary shell commands and pipes are rejected before reaching `su`. On non-rooted devices, PowerGyan checks for `su` binary presence and caches negative results so no background `su` spawning occurs.
+3. Stopping Smart Charge, unplugging, disabling the service, or rebooting the device restores default kernel charging behavior (`/sys/` and `/proc/` nodes reset automatically on reboot).
+4. All 24-hour battery history (SQLite) and preferences (DataStore) stay inside private app storage unless exported by the user.
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability (for example, command injection via custom control paths, intent spoofing, or privilege escalation), please **do not** open a public GitHub issue.
+If you find a security issue (such as command injection via custom control paths, intent spoofing, or privilege escalation), please do not open a public GitHub issue.
 
-Report it privately via email:
-- **Email**: [ritikthakur22in@gmail.com](mailto:ritikthakur22in@gmail.com)
-- **Subject**: `[PowerGyan Security] <brief description>`
-
-Include Android version, device model, app version, and reproduction steps. You will receive a response within 72 hours.
+Email [ritikthakur22in@gmail.com](mailto:ritikthakur22in@gmail.com) with subject `[PowerGyan Security] <brief description>`, and include your Android version, device model, app version, and reproduction steps.

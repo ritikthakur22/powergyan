@@ -1,32 +1,39 @@
 # Changelog
 
-All notable releases of **PowerGyan** (`com.crdy.powergyan`).
+Release history for **PowerGyan** (`com.crdy.powergyan`).
 
-## [1.0.7] — Play Store Production & Thermal Optimization
-- **120Hz / Pixel Thermal Fix**: Removed continuous `rememberInfiniteTransition` background redraws on Home and Analytics screens to cut idle GPU/CPU heat.
-- **Lower Background Battery Drain**: Deduplicated `NotificationManager.notify()` updates and skipped SQLite database opens when battery level and charging state haven't changed.
-- **Non-Root Optimization**: Negative-cached `ChargeSwitch.detect()` and guarded `su` cycle-count checks so stock devices never spawn repeated `su` processes.
-- **Notification Theme Fix**: Added `values-night/themes.xml` (`Theme.DeviceDefault.NoActionBar`) and applied your selected accent color to the ongoing monitor notification.
+## [1.0.8] Persistent root shell, battery & audit fixes
+- Reused a single persistent `su` shell session in `ChargeSwitch` and skipped unchanged charging checks in `BatteryMonitorService`, stopping repeated root toasts and background wakeups.
+- Fixed negative-cache lockout so Smart Charge detects control files after root is granted late, and stopped retry loops when root is revoked.
+- Silenced stderr noise on sysfs reads/writes and removed `su` from `cycle_count` fallback reads.
+- Added MediaTek `/proc/` path and spaced-value support in manual control settings.
+- Reduced SQLite and `SharedPreferences` churn on Home, Analytics, and alert updates, and matched the lock-screen alarm screen to your app theme and accent color.
 
-## [1.0.6] — Xiaomi / HyperOS Charge Loop Fix
-- **Holding State Persistence**: Prevented immediate charging restarts when `input_suspend = 1` triggers a transient PMIC disconnect broadcast on MIUI / HyperOS.
-- **3.5s Switch Debounce**: Ignored transient framework disconnect intents right after toggling kernel switches.
-- **Reboot / Restart Recovery**: Automatically recovers holding state if the kernel switch is already suspended.
-- **Clearer Notification**: Ongoing notification explicitly shows `"Holding at X%. Charging starts again at Y%."` instead of `"On battery"`.
+## [1.0.7] Play Store production & thermal optimization
+- Removed continuous `rememberInfiniteTransition` background redraws on Home and Analytics screens to cut idle GPU/CPU heat on 120Hz and Pixel phones.
+- Deduplicated `NotificationManager.notify()` updates and skipped SQLite opens when battery level and charging state haven't changed.
+- Negative-cached `ChargeSwitch.detect()` and guarded `su` cycle-count checks so stock devices never spawn repeated `su` processes.
+- Added `values-night/themes.xml` (`Theme.DeviceDefault.NoActionBar`) and applied the selected accent color to the ongoing monitor notification.
 
-## [1.0.5] — UI/UX Polish & Multi-Source Pause Verification
-- Elevated hero cards, hardware battery silhouette, and gradient 24-hour curve graph.
-- Multi-source verification for the **Test charge control** button (sysfs + kernel status + Android status).
+## [1.0.6] Xiaomi / HyperOS charge loop fix
+- Added holding state persistence so `input_suspend = 1` does not restart charging right away when MIUI or HyperOS sends a transient disconnect broadcast.
+- Added a 3.5s switch debounce to ignore transient framework disconnect intents right after toggling kernel switches.
+- Added holding state recovery if the service restarts while the kernel switch is already suspended.
+- Updated the ongoing notification to show `"Holding at X%. Charging starts again at Y%."` instead of `"On battery"`.
 
-## [1.0.4] — Clean Offline & Quick Settings Tile
-- Removed all ads and billing dependencies (100% free & offline).
-- Added **Smart Charge** Quick Settings tile and updated PowerGyan launcher icon & branding.
+## [1.0.5] UI polish & multi-source pause verification
+- Added elevated hero cards, hardware battery silhouette, and gradient 24-hour curve graph.
+- Added multi-source verification for the **Test charge control** button (sysfs, kernel status, and Android status).
 
-## [1.0.3] — UI & Analytics Expansion
+## [1.0.4] Clean offline & Quick Settings tile
+- Removed all ads and billing dependencies.
+- Added the Smart Charge Quick Settings tile and updated PowerGyan launcher icon and branding.
+
+## [1.0.3] UI & analytics expansion
 - Added 24-hour charge history graph, charging speed curve, screen-on/off drain tracker, Glance home widget, CSV export, and JSON settings backup/restore.
 
-## [1.0.2] — Android 16 Support
+## [1.0.2] Android 16 support
 - Updated `targetSdk` and `compileSdk` to API 36 (Android 16) with full-screen charge alarm support.
 
-## [1.0.0 – 1.0.1] — Initial PowerGyan Release
-- Live battery telemetry (percentage, wattage, voltage, current, temperature), custom alarms, and root Smart Charge control.
+## [1.0.0 to 1.0.1] Initial PowerGyan release
+- Added live battery telemetry (percentage, wattage, voltage, current, temperature), custom alarms, and root Smart Charge control.
