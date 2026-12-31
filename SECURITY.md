@@ -4,9 +4,9 @@
 
 | Version | Supported | Notes |
 | :--- | :--- | :--- |
-| `1.0.8` | Yes | Current production release (persistent root shell & audit fixes) |
-| `1.0.7` | Security fixes only | Pixel/120Hz thermal & non-root fixes |
-| `< 1.0.7` | No | Please upgrade to `v1.0.8` |
+| `1.0.9` | Yes | Current production release (native alarm, re-enforcer & telemetry fixes) |
+| `1.0.8` | Security fixes only | Persistent root shell & audit fixes |
+| `< 1.0.8` | No | Please upgrade to `v1.0.9` |
 
 ## Security Architecture
 

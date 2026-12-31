@@ -2,6 +2,13 @@
 
 Release history for **PowerGyan** (`com.crdy.powergyan`).
 
+## [1.0.9] Native charge alarm, re-enforcer & telemetry fixes
+- Upgraded charge alarm to behave like a native clock alarm: `USAGE_ALARM` audio, audio focus ducking, repeating vibration, silent notification channel (`battery_alarm_ring_v2`), `Stop alarm` action button, 2-minute auto-stop timeout, and `FLAG_KEEP_SCREEN_ON` + `%` display on `AlarmActivity`.
+- Added Android 14+ lock-screen alarm permission check (`canUseFullScreenIntent()`) under **Control > Battery alarms**.
+- Added bounded `enforce_charge_limit` re-enforcer (up to 4 backoff retries on the shared root shell) if a kernel daemon re-enables charging mid-hold.
+- Persists auto-detected control file paths after a verified write, and reads `cycle_count` once through the shared shell when Smart Charge is enabled.
+- Added `designCapacityMah` fallback for `Time to 100%` when `charge_counter` is 0, and clarified paused/health status messages.
+
 ## [1.0.8] Persistent root shell, battery & audit fixes
 - Reused a single persistent `su` shell session in `ChargeSwitch` and skipped unchanged charging checks in `BatteryMonitorService`, stopping repeated root toasts and background wakeups.
 - Fixed negative-cache lockout so Smart Charge detects control files after root is granted late, and stopped retry loops when root is revoked.

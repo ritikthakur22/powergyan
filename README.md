@@ -8,7 +8,7 @@
 <img src="https://img.shields.io/badge/Kotlin-1.9.22-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin" />
 <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-3689E8?style=flat-square&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose Material 3" />
 <img src="https://img.shields.io/badge/API-29%2B-00A889?style=flat-square&logo=android" alt="API 29+" />
-<img src="https://img.shields.io/badge/Version-v1.0.8-10B981?style=flat-square" alt="Version v1.0.8" />
+<img src="https://img.shields.io/badge/Version-v1.0.9-10B981?style=flat-square" alt="Version v1.0.9" />
 
 <br /><br />
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=16&duration=2600&pause=700&color=3689E8&center=true&vCenter=true&width=540&lines=Live+battery+telemetry;Readable+by+design;Root+charge+control+when+verified;Widgets+and+local+alerts." alt="Animated feature list" />
@@ -19,7 +19,7 @@ PowerGyan is an Android battery dashboard for users who want clear battery infor
 
 ## App preview
 
-This is the interface included in the `v1.0.8` APK.
+This is the interface included in the `v1.0.9` APK.
 
 Play Console icon: [powergyan-app-icon.png](docs/images/powergyan-app-icon.png)  
 Play Console feature graphic: [powergyan-feature-graphic.jpeg](docs/images/powergyan-feature-graphic.jpeg)
@@ -230,7 +230,7 @@ PowerGyan has no internet permission, no ads, no analytics and no accounts. Batt
 ## App info & repository structure
 
 Application ID: `com.crdy.powergyan`  
-Version: `1.0.8` (Version Code: 8)  
+Version: `1.0.9` (Version Code: 9)  
 Minimum Android version: Android 10 (API 29)  
 Target Android version: Android 16 (API 36)
 
@@ -243,7 +243,7 @@ powergyan/
 │   ├── images/                           # Play Console icon & feature graphic
 │   └── screenshots/                      # Store listing screenshots (01–06)
 ├── fastlane/metadata/android/en-US/      # Play Store metadata (title, short description, icon)
-├── CHANGELOG.md                          # Full release history (v1.0.0 - v1.0.8)
+├── CHANGELOG.md                          # Full release history (v1.0.0 - v1.0.9)
 ├── LICENSE                               # End-User Binary & Documentation License
 ├── PRIVACY.md                            # Offline-first Privacy Policy
 ├── README.md                             # Overview, diagrams, deep dive & compatibility
@@ -252,9 +252,9 @@ powergyan/
 
 ## Releases
 
-Download the latest signed APK (or browse all versions `v1.0.0` to `v1.0.8`):
+Download the latest signed APK (or browse all versions `v1.0.0` to `v1.0.9`):
 
-- [Download PowerGyan v1.0.8 (Latest)](https://github.com/ritikthakur22/powergyan/releases/tag/v1.0.8)
+- [Download PowerGyan v1.0.9 (Latest)](https://github.com/ritikthakur22/powergyan/releases/tag/v1.0.9)
 - [All Releases](https://github.com/ritikthakur22/powergyan/releases)
 
 ## License
